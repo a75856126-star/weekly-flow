@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GLAM STUDIO — CREATE YOUR LOOK. OWN YOUR GLAM! An interactive virtual makeup game." />
+  <title>GLAM STUDIO — Virtual Makeup Game</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a href="#appMain" class="skip-link">Skip to game</a>
+
+  <div class="game-root" id="appMain">
+    <!-- ================================================================
+         SCREEN 1: START SCREEN
+         ================================================================ -->
+    <section class="screen screen-start active" id="screen-start" aria-labelledby="startGameTitle">
+      <div class="studio-backdrop-fx" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+        <span class="sparkle sp-1">✦</span>
+        <span class="sparkle sp-2">✧</span>
+        <span class="sparkle sp-3">✦</span>
+        <span class="sparkle sp-4">✧</span>
+        <span class="sparkle sp-5">✦</span>
+        <span class="sparkle sp-6">✧</span>
+      </div>
+
+      <div class="start-card">
+        <div class="start-cosmetic-badge" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="24" width="16" height="18" rx="4" fill="#C58B91" />
+            <rect x="18" y="17" width="12" height="8" rx="2" fill="#E9D5FF" />
+            <path d="M20 17V9.5C20 7.6 22.4 5.5 25.5 5.5C27.2 5.5 28 6.8 28 8.2V17H20Z" fill="#E11D48" />
+            <path d="M9 12L10.5 15.5L14 17L10.5 18.5L9 22L7.5 18.5L4 17L7.5 15.5L9 12Z" fill="#C58B91" />
+            <path d="M38 25L39 27.5L41.5 28.5L39 29.5L38 32L37 29.5L34.5 28.5L37 27.5L38 25Z" fill="#C58B91" />
+          </svg>
+        </div>
+
+        <h1 class="start-logo" id="startGameTitle">GLAM STUDIO</h1>
+        <p class="start-tagline">CREATE YOUR LOOK. OWN YOUR GLAM!</p>
+        <p class="start-subtitle">
+          Step into your luxury digital beauty atelier. Choose a muse, blend couture palettes, style hair &amp; accessories, and master themed makeover challenges.
+        </p>
+
+        <div class="start-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="startPlayBtn">
+            <span>Play Now</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+
+          <div class="start-secondary-grid">
+            <button type="button" class="btn btn-soft" id="startChallengesBtn">Makeup Challenges</button>
+            <button type="button" class="btn btn-soft" id="startMyLooksBtn">My Looks</button>
+            <button type="button" class="btn btn-outline" id="startHowToPlayBtn">How to Play</button>
+            <button type="button" class="btn btn-outline" id="startSettingsBtn">Settings</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 2: MODEL SELECTION
+         ================================================================ -->
+    <section class="screen screen-models" id="screen-models" aria-labelledby="modelsHeading" hidden>
+      <header class="subscreen-header">
+        <button type="button" class="btn btn-outline btn-sm" id="modelsBackHomeBtn">← Home</button>
+        <div class="subscreen-title-wrap">
+          <h2 class="subscreen-title" id="modelsHeading">Choose Your Muse</h2>
+          <p class="subscreen-subtitle" id="modelsChallengeHint">Select a model to begin your virtual makeover.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="modelsContinueBtn">Continue →</button>
+      </header>
+
+      <div class="models-grid" id="modelsGrid" role="listbox" aria-label="Available models"></div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 3: MAKEUP STUDIO
+         ================================================================ -->
+    <section class="screen screen-studio" id="screen-studio" aria-label="Makeup Studio Editor" hidden>
+      <!-- Studio Top Bar -->
+      <header class="studio-topbar">
+        <div class="topbar-brand">
+          <span class="topbar-logo-dot" aria-hidden="true">✦</span>
+          <span class="topbar-logo-text">GLAM STUDIO</span>
+        </div>
+
+        <nav class="topbar-nav" aria-label="Studio navigation">
+          <button type="button" class="btn btn-ghost btn-sm" id="studioHomeBtn">Home</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="studioChallengesBtn">Challenges</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="studioLooksBtn">My Looks</button>
+          <button type="button" class="btn btn-soft btn-sm" id="studioSoundBtn" aria-pressed="true">
+            <span id="studioSoundIcon" aria-hidden="true">🔊</span>
+            <span id="studioSoundLabel">Sound On</span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- Active Challenge HUD (visible in Challenge Mode) -->
+      <div class="challenge-hud" id="studioChallengeHud" hidden>
+        <div class="challenge-hud-left">
+          <span class="hud-pill">Challenge Mode</span>
+          <strong id="hudChallengeTitle">Challenge Title</strong>
+          <span class="hud-req-text" id="hudChallengeHint"></span>
+        </div>
+        <div class="challenge-hud-right">
+          <span class="hud-score-badge">Creativity Match: <strong id="hudLiveScore">0%</strong></span>
+          <button type="button" class="btn btn-ghost btn-xs" id="hudExitChallengeBtn" title="Switch to Free Play">Exit Challenge</button>
+        </div>
+      </div>
+
+      <!-- Three-Panel Studio Workspace -->
+      <div class="studio-workspace">
+        <!-- LEFT PANEL: Makeup Categories -->
+        <aside class="studio-panel studio-panel--left" aria-label="Makeup Categories">
+          <div class="panel-heading-bar">
+            <h2 class="panel-heading">Categories</h2>
+          </div>
+          <div class="category-list" id="categoryList" role="tablist" aria-label="Makeup product categories"></div>
+        </aside>
+
+        <!-- CENTRE PANEL: Large Interactive Model Stage -->
+        <main class="studio-stage" aria-label="Model Preview Stage">
+          <div class="stage-toolbar">
+            <span class="stage-model-badge" id="stageModelName">Model: Aria</span>
+            <button type="button" class="btn btn-outline btn-xs" id="peekBeforeBtn" title="Hold or click to compare natural face">
+              Hold to Peek Before
+            </button>
+          </div>
+
+          <div class="model-frame" id="studioModelFrame">
+            <div class="studio-avatar-wrap" id="studioAvatarContainer"></div>
+            <div class="application-sparkle" id="applicationSparkle" aria-hidden="true">✦ ✧ ✦</div>
+          </div>
+        </main>
+
+        <!-- RIGHT PANEL: Colours, Shades, Styles & Intensity -->
+        <aside class="studio-panel studio-panel--right" aria-label="Product Options and Shades">
+          <div class="panel-heading-bar">
+            <div>
+              <h2 class="panel-heading" id="activeCategoryTitle">Skin Preparation</h2>
+              <p class="panel-subtext" id="activeCategoryDesc">Prep the skin before applying makeup.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-xs" id="clearCategoryBtn">Clear</button>
+          </div>
+
+          <div class="product-controls-scroll" id="productOptionsContainer"></div>
+        </aside>
+      </div>
+
+      <!-- Studio Bottom Action Bar -->
+      <footer class="studio-bottombar">
+        <div class="bottombar-group">
+          <button type="button" class="btn btn-outline btn-sm" id="undoBtn" disabled>↶ Undo</button>
+          <button type="button" class="btn btn-outline btn-sm" id="redoBtn" disabled>↷ Redo</button>
+          <button type="button" class="btn btn-danger-soft btn-sm" id="resetMakeupBtn">Reset</button>
+        </div>
+        <div class="bottombar-group">
+          <button type="button" class="btn btn-soft" id="saveLookBtn">Save Look</button>
+          <button type="button" class="btn btn-primary" id="finishMakeupBtn">Finish Makeup ✨</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 4: MAKEUP CHALLENGES
+         ================================================================ -->
+    <section class="screen screen-challenges" id="screen-challenges" aria-labelledby="challengesHeading" hidden>
+      <header class="subscreen-header">
+        <button type="button" class="btn btn-outline btn-sm" id="challengesBackBtn">← Back</button>
+        <div class="subscreen-title-wrap">
+          <h2 class="subscreen-title" id="challengesHeading">Makeup Challenges</h2>
+          <p class="subscreen-subtitle">Pick a themed makeover brief and earn a creativity score based on your product choices.</p>
+        </div>
+        <span class="pill-badge" id="challengesProgressBadge">0 / 8 Completed</span>
+      </header>
+
+      <div class="challenges-grid" id="challengesGrid"></div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 5: MY LOOKS GALLERY
+         ================================================================ -->
+    <section class="screen screen-looks" id="screen-looks" aria-labelledby="looksHeading" hidden>
+      <header class="subscreen-header">
+        <button type="button" class="btn btn-outline btn-sm" id="looksBackBtn">← Back</button>
+        <div class="subscreen-title-wrap">
+          <h2 class="subscreen-title" id="looksHeading">My Looks Gallery</h2>
+          <p class="subscreen-subtitle">Reopen, rename, download, or manage your saved beauty creations.</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="looksNewMakeoverBtn">+ New Makeover</button>
+      </header>
+
+      <div class="looks-grid" id="looksGrid"></div>
+    </section>
+
+    <!-- ================================================================
+         SCREEN 6: FINISHED MAKEUP & RESULTS
+         ================================================================ -->
+    <section class="screen screen-results" id="screen-results" aria-labelledby="resultsHeading" hidden>
+      <div class="celebration-confetti" id="celebrationConfetti" aria-hidden="true"></div>
+
+      <header class="subscreen-header">
+        <button type="button" class="btn btn-outline btn-sm" id="resultsBackStudioBtn">← Back to Studio</button>
+        <div class="subscreen-title-wrap">
+          <h2 class="subscreen-title" id="resultsHeading">Makeover Complete!</h2>
+          <p class="subscreen-subtitle" id="resultsChallengeLabel">Freestyle Glam Showcase</p>
+        </div>
+        <button type="button" class="btn btn-soft btn-sm" id="resultsDownloadBtn">Download Image</button>
+      </header>
+
+      <div class="results-layout">
+        <!-- Before & After Comparison Card -->
+        <div class="results-preview-card">
+          <div class="before-after-labels">
+            <span class="ba-tag">Before</span>
+            <span class="ba-tag ba-tag--after">After</span>
+          </div>
+          <div class="before-after-stage" id="beforeAfterStage" style="--split: 50%;">
+            <div class="ba-layer ba-layer--after" id="resultsAfterPreview"></div>
+            <div class="ba-layer ba-layer--before" id="resultsBeforePreview"></div>
+            <div class="ba-divider" aria-hidden="true">
+              <span class="ba-handle">⇄</span>
+            </div>
+          </div>
+          <div class="ba-slider-row">
+            <label for="beforeAfterRange" class="ba-slider-label">Slide to compare Before &amp; After</label>
+            <input type="range" id="beforeAfterRange" min="0" max="100" value="50" class="range-slider" aria-label="Before and after comparison slider" />
+          </div>
+        </div>
+
+        <!-- Score & Product Breakdown -->
+        <div class="results-summary-card">
+          <div class="score-showcase">
+            <div class="score-circle">
+              <strong id="resultsScoreValue">0%</strong>
+              <span>Creativity Score</span>
+            </div>
+            <div class="score-feedback">
+              <h3 id="resultsScoreTitle">Radiant Glam!</h3>
+              <p id="resultsScoreMessage">Wonderful creative combination.</p>
+            </div>
+          </div>
+
+          <div class="results-used-section">
+            <h4>Selected Makeup &amp; Styling</h4>
+            <ul class="results-tags-list" id="resultsSelectedTags"></ul>
+          </div>
+
+          <div class="results-actions">
+            <button type="button" class="btn btn-primary" id="resultsSaveLookBtn">Save Look</button>
+            <button type="button" class="btn btn-soft" id="resultsDownloadImgBtn">Download PNG</button>
+            <button type="button" class="btn btn-outline" id="resultsPlayAgainBtn">Play Again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================================================================
+       MODALS
+       ================================================================ -->
+  <!-- How to Play Modal -->
+  <div class="modal-overlay" id="howToPlayModal" role="dialog" aria-modal="true" aria-labelledby="howToPlayTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="howToPlayTitle">How to Play GLAM STUDIO</h2>
+        <button type="button" class="icon-btn" data-close-modal="howToPlayModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body howto-list">
+        <p><strong>1. Choose Your Muse:</strong> Click <em>Play Now</em> and select one of four original models.</p>
+        <p><strong>2. Prep &amp; Apply Makeup:</strong> Pick any category on the left (Skin Prep, Foundation, Blush, Eyeshadow, Lipstick, Hairstyles, Accessories &amp; more) and customize shades, finishes, and intensity on the right.</p>
+        <p><strong>3. Experiment Freely:</strong> Use <em>Undo</em>, <em>Redo</em>, <em>Clear</em> per category, or <em>Hold to Peek Before</em> anytime.</p>
+        <p><strong>4. Beat Challenges:</strong> Enter themed Makeup Challenges and match the suggested palette and required categories to earn high creativity scores.</p>
+        <p><strong>5. Save &amp; Download:</strong> Compare Before &amp; After on the final screen, save looks to <em>My Looks</em>, or export a PNG image!</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal="howToPlayModal">Got It, Let's Glam!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle" hidden>
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="settingsModalTitle">Studio Settings</h2>
+        <button type="button" class="icon-btn" data-close-modal="settingsModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body settings-body">
+        <div class="setting-item">
+          <div>
+            <strong>Studio Sound Effects</strong>
+            <p class="setting-desc">Play gentle chimes and brush clicks via Web Audio API.</p>
+          </div>
+          <label class="toggle-switch" aria-label="Toggle sound effects">
+            <input type="checkbox" id="settingsSoundToggle" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <strong>Saved Data &amp; Progress</strong>
+            <p class="setting-desc">Clear saved looks, preferences, and completed challenges.</p>
+          </div>
+          <button type="button" class="btn btn-danger-soft btn-sm" id="clearStudioStorageBtn">Clear Data</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-soft" data-close-modal="settingsModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Look Modal -->
+  <div class="modal-overlay" id="saveLookModal" role="dialog" aria-modal="true" aria-labelledby="saveLookTitle" hidden>
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="saveLookTitle">Save Your Look</h2>
+        <button type="button" class="icon-btn" data-close-modal="saveLookModal" aria-label="Close">✕</button>
+      </div>
+      <form id="saveLookForm" novalidate>
+        <div class="form-error" id="saveLookError" role="alert" hidden></div>
+        <div class="form-group">
+          <label for="lookNameInput" class="form-label">Look Name</label>
+          <input type="text" id="lookNameInput" class="form-input" placeholder="e.g., Rose Gold Evening Glow" maxlength="60" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="saveLookModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save to Gallery</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rename Look Modal -->
+  <div class="modal-overlay" id="renameLookModal" role="dialog" aria-modal="true" aria-labelledby="renameLookTitle" hidden>
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="renameLookTitle">Rename Look</h2>
+        <button type="button" class="icon-btn" data-close-modal="renameLookModal" aria-label="Close">✕</button>
+      </div>
+      <form id="renameLookForm" novalidate>
+        <input type="hidden" id="renameLookIdInput" />
+        <div class="form-error" id="renameLookError" role="alert" hidden></div>
+        <div class="form-group">
+          <label for="renameLookNameInput" class="form-label">New Look Name</label>
+          <input type="text" id="renameLookNameInput" class="form-input" maxlength="60" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="renameLookModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update Name</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-overlay" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage" hidden>
+    <div class="modal-dialog modal-dialog--xs">
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirmTitle">Confirm</h2>
+        <button type="button" class="icon-btn" data-close-modal="confirmModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage">Are you sure?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="confirmModal">Cancel</button>
+        <button type="button" class="btn btn-danger-soft" id="confirmProceedBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts (classic defer for full offline file:// & http:// support) -->
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/models.js"></script>
+  <script defer src="js/makeup.js"></script>
+  <script defer src="js/challenges.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
